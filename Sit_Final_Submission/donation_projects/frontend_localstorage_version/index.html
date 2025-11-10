@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Go — Donation Management (LocalStorage)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Go — Donation Management</h1>
+    <nav>
+      <button id="btn-show-home">Home</button>
+      <button id="btn-show-donate">Donate</button>
+      <button id="btn-show-donors">Donors</button>
+      <button id="btn-show-auth">Login / Signup</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Home -->
+    <section id="home" class="page">
+      <h2>Welcome to Go</h2>
+      <p>An easy donation management demo using <strong>localStorage</strong>. Try signing up, then add donations.</p>
+      <div class="hero">
+        <img src="" alt="" aria-hidden="true" />
+      </div>
+    </section>
+
+    <!-- Donate -->
+    <section id="donate" class="page hidden">
+      <h2>Make a Donation</h2>
+      <form id="donation-form">
+        <label>
+          Amount (USD)
+          <input type="number" id="donation-amount" min="1" required>
+        </label>
+        <label>
+          Message (optional)
+          <input type="text" id="donation-message" maxlength="200">
+        </label>
+        <button type="submit">Donate</button>
+      </form>
+      <div id="donation-feedback" class="feedback"></div>
+    </section>
+
+    <!-- Donors -->
+    <section id="donors" class="page hidden">
+      <h2>Donations & Donors</h2>
+      <div id="donor-list"></div>
+    </section>
+
+    <!-- Auth -->
+    <section id="auth" class="page hidden">
+      <h2>Login / Signup</h2>
+      <div class="auth-tabs">
+        <div>
+          <h3>Signup</h3>
+          <form id="signup-form">
+            <label>Name <input id="signup-name" required></label>
+            <label>Email <input id="signup-email" type="email" required></label>
+            <label>Password <input id="signup-password" type="password" required></label>
+            <button type="submit">Sign up</button>
+          </form>
+          <div id="signup-feedback" class="feedback"></div>
+        </div>
+        <div>
+          <h3>Login</h3>
+          <form id="login-form">
+            <label>Email <input id="login-email" type="email" required></label>
+            <label>Password <input id="login-password" type="password" required></label>
+            <button type="submit">Login</button>
+          </form>
+          <div id="login-feedback" class="feedback"></div>
+        </div>
+      </div>
+
+      <div id="auth-user" class="hidden">
+        <p>Logged in as <span id="user-name"></span></p>
+        <button id="logout">Logout</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© Go Donation Demo</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
